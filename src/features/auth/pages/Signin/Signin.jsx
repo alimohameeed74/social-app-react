@@ -11,7 +11,7 @@ import { API_URL } from "../../../../shared/consts/Constants";
 import { authContext } from "../../../../shared/contexts/AuthContext/AuthContext";
 
 const loginSchema = z.object({
-  email: z.email("Please enter a valid email.").nonempty("Email is Required."),
+  email: z.nonempty("Email is Required.").email("Please enter a valid email."),
   password: z
     .string()
     .nonempty("Password is Required.")
