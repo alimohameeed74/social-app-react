@@ -40,11 +40,13 @@ export default function PostsLikes({ id }) {
       ) : (
         <>
           {likes.length === 0 ? (
-            <div class="rounded-2xl bg-white px-4 py-8 text-center">
-              <div class="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#eef3ff] text-[#1877f2]">
-                <i class="fa-regular fa-thumbs-up"></i>
+            <div className="rounded-2xl bg-white px-4 py-8 text-center">
+              <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#eef3ff] text-[#1877f2]">
+                <i className="fa-regular fa-thumbs-up"></i>
               </div>
-              <p class="text-lg font-extrabold text-slate-800">No Likes yet</p>
+              <p className="text-lg font-extrabold text-slate-800">
+                No Likes yet
+              </p>
             </div>
           ) : (
             <>

@@ -3,7 +3,7 @@ import PostCard from "../Post-Card/PostCard";
 export default function PostsList({ posts }) {
   if (posts.length === 0)
     return (
-      <div class="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-500 shadow-sm">
+      <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-500 shadow-sm">
         No posts yet.
       </div>
     );

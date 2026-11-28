@@ -52,14 +52,14 @@ export default function CommentReplies({
           <>
             <div className="space-y-2">
               {replies.length === 0 ? (
-                <p class="text-xs text-slate-500">No replies yet.</p>
+                <p className="text-xs text-slate-500">No replies yet.</p>
               ) : (
                 replies.map((reply) => (
                   <ReplyCard key={reply._id} reply={reply} />
                 ))
               )}
             </div>
-            <p class="mb-1 text-[11px] font-semibold text-slate-500">
+            <p className="mb-1 text-[11px] font-semibold text-slate-500">
               Reply to {_id === userId ? `${name} (You).` : `${name}.`}
             </p>
           </>
@@ -101,7 +101,7 @@ export default function CommentReplies({
                 type="submit"
                 className="text-white  box-border disabled:cursor-not-allowed! disabled:bg-gray-600! border border-transparent hover:bg-brand-strong shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5"
               >
-                <i class="fa-solid fa-paper-plane"></i>
+                <i className="fa-solid fa-paper-plane"></i>
               </Button>
             </div>
           </div>

@@ -23,11 +23,11 @@ export default function NotificationCard({
             </>
           ) : type === "comment_post" ? (
             <>
-              <i class="fa-comment fa-regular text-blue-500"></i>
+              <i className="fa-comment fa-regular text-blue-500"></i>
             </>
           ) : type === "share_post" ? (
             <>
-              <i class="fa-crop-simple fa-solid text-green-500"></i>
+              <i className="fa-crop-simple fa-solid text-green-500"></i>
             </>
           ) : (
             <></>
