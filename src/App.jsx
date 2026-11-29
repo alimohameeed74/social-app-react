@@ -12,6 +12,7 @@ import Notifications from "./features/system/notification/pages/Notifications/No
 import AuthGuard from "./shared/protected-routes/AuthGuard";
 import GuestGuard from "./shared/protected-routes/GuestGuard";
 import Suggestions from "./features/system/suggestions/pages/Suggestions/Suggestions";
+import PostDetails from "./features/system/feed/pages/Post-Details/PostDetails";
 
 const routes = createBrowserRouter([
   {
@@ -78,6 +79,10 @@ const routes = createBrowserRouter([
           {
             path: "suggestions",
             element: <Suggestions />,
+          },
+          {
+            path: "posts/:id",
+            element: <PostDetails />,
           },
         ],
       },

@@ -1,64 +1,35 @@
 import { Button, Spinner } from "flowbite-react";
 import SuggestedFriendCard from "../../components/Suggested-Friend-Card/SuggestedFriendCard";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import SuggestionCardLoader from "../../../../../shared/skeletons/suggestions/Suggestion-Card-Loader/SuggestionCardLoader";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
-import axios from "axios";
-import { API_URL } from "../../../../../shared/consts/Constants";
+
+import { useQuery } from "@tanstack/react-query";
+import { getSuggestions } from "../../services/Suggestions.service";
 
 export default function Suggestions() {
-  const [suggestions, setSuggestions] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [spinnerLoading, setSpinnerLoading] = useState(false);
   const [counter, setCounter] = useState(10);
   const navigate = useNavigate();
+
+  const {
+    data: suggestions = [],
+    isLoading,
+    isFetching,
+  } = useQuery({
+    queryKey: ["all-suggestions", counter],
+    queryFn: () => getSuggestions(counter),
+    select: (data) => data.data.data.suggestions,
+    placeholderData: (previousData) => previousData,
+  });
 
   function navigateToFeed() {
     navigate("/system/feed");
   }
 
-  async function getSuggestions(counter) {
-    if (counter === 10) {
-      setIsLoading(true);
-    } else {
-      setSpinnerLoading(true);
-    }
-    try {
-      const result = await axios.request({
-        method: "GET",
-        url: `${API_URL}/users/suggestions?limit=${counter}`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-      setSuggestions(result.data.data.suggestions);
-    } catch (error) {
-      setSuggestions([]);
-    } finally {
-      setIsLoading(false);
-      setSpinnerLoading(false);
-    }
-  }
-
   function increaseCounter() {
     setCounter(counter + 10);
   }
-
-  useEffect(() => {
-    function callApi() {
-      getSuggestions(counter);
-    }
-    callApi();
-  }, []);
-
-  useEffect(() => {
-    function callApi() {
-      getSuggestions(counter);
-    }
-
-    callApi();
-  }, [counter]);
 
   return (
     <section className="mx-auto max-w-4xl space-y-4">
@@ -109,11 +80,11 @@ export default function Suggestions() {
           )}
         </div>
         <Button
-          disabled={spinnerLoading}
+          disabled={isFetching}
           onClick={increaseCounter}
           className="mt-4 w-full items-center justify-center gap-2 rounded-xl border border-slate-200! bg-slate-50! px-3 py-2 text-sm font-bold text-slate-700! transition hover:bg-slate-100! disabled:opacity-50 inline-flex"
         >
-          {spinnerLoading ? (
+          {isFetching ? (
             <Spinner
               size="sm"
               aria-label="Info spinner example"

@@ -1,46 +1,23 @@
 import { Button } from "flowbite-react";
 import SuggestedFriendCard from "../../../suggestions/components/Suggested-Friend-Card/SuggestedFriendCard";
 import { useNavigate } from "react-router";
-import { useEffect, useState } from "react";
-import axios from "axios";
-import { API_URL } from "../../../../../shared/consts/Constants";
+
 import SuggestionCardLoader from "../../../../../shared/skeletons/suggestions/Suggestion-Card-Loader/SuggestionCardLoader";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
+import { useQuery } from "@tanstack/react-query";
+import { getSuggestions } from "../../../suggestions/services/Suggestions.service";
 
 export default function SuggestedFriends() {
-  const [suggestions, setSuggestions] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { data: suggestions = [], isLoading } = useQuery({
+    queryKey: ["all-suggestions"],
+    queryFn: () => getSuggestions(10),
+    select: (data) => data.data.data.suggestions,
+  });
 
   function navigateToSuggestions() {
     navigate("/system/suggestions");
   }
-
-  async function getSuggestions() {
-    setIsLoading(true);
-    try {
-      const result = await axios.request({
-        method: "GET",
-        url: `${API_URL}/users/suggestions?limit=10`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-      setSuggestions(result.data.data.suggestions);
-    } catch (error) {
-      setSuggestions([]);
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    function callApi() {
-      getSuggestions();
-    }
-
-    callApi();
-  }, []);
 
   return (
     <div className="p-2.5 rounded-xl bg-white shadow font-bold h-fit sticky! top-18 z-10">

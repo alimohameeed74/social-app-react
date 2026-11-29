@@ -5,35 +5,26 @@ import { useNavigate } from "react-router";
 import NotificationCardLoader from "../../../../../shared/skeletons/notification/Notification-Card-Loader/NotificationCardLoader";
 import { API_URL } from "../../../../../shared/consts/Constants";
 import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
+import { getNotifications } from "../../services/Notifications.service";
 
 export default function Notifications() {
-  const [notifications, setNotifications] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
   const [readAllLoading, setReadAllLoading] = useState(false);
   const navigate = useNavigate();
-
-  async function getNotifications() {
-    setIsLoading(true);
-    try {
-      const result = await axios.request({
-        method: "GET",
-        url: `${API_URL}/notifications?unread=false&page=1&limit=30`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-      setNotifications(result.data.data.notifications);
-    } catch (error) {
-      setNotifications([]);
-    } finally {
-      setIsLoading(false);
-    }
-  }
+  const {
+    data: notifications = [],
+    isLoading,
+    refetch,
+  } = useQuery({
+    queryKey: ["all-notifications"],
+    queryFn: getNotifications,
+    select: (data) => data.data.data.notifications,
+  });
 
   async function markAllAsRead() {
     setReadAllLoading(true);
     try {
-      const result = await axios.request({
+      await axios.request({
         method: "PATCH",
         url: `${API_URL}/notifications/read-all`,
         headers: {
@@ -41,7 +32,7 @@ export default function Notifications() {
         },
       });
 
-      setNotifications([]);
+      refetch();
     } catch (error) {
       //
     } finally {
@@ -51,26 +42,18 @@ export default function Notifications() {
 
   async function markNotificationAsRead(id) {
     try {
-      const result = await axios.request({
+      await axios.request({
         method: "PATCH",
         url: `${API_URL}/notifications/${id}/read`,
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token_")}`,
         },
       });
-      getNotifications();
+      refetch();
     } catch (error) {
       //
     }
   }
-
-  useEffect(() => {
-    function callApi() {
-      getNotifications();
-    }
-
-    callApi();
-  }, []);
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white shadow-sm sm:rounded-2xl">

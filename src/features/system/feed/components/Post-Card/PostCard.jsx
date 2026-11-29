@@ -3,6 +3,7 @@ import { getTimeAgo } from "../../../../../shared/utils/date";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
 import LikesModal from "../../../../../shared/components/Likes-Modal/LikesModal";
 import PostComments from "../Post-Comments/PostComments";
+import { useNavigate } from "react-router";
 
 export default function PostCard({
   post: {
@@ -24,6 +25,7 @@ export default function PostCard({
   const { loggedUser } = useContext(authContext);
   const [openLikesModal, setOpenLikesModel] = useState(false);
   const [showPostComments, setShowPostComments] = useState(false);
+  const navigate = useNavigate();
 
   function openModal() {
     setOpenLikesModel(true);
@@ -34,6 +36,10 @@ export default function PostCard({
 
   function toggleComments() {
     setShowPostComments(!showPostComments);
+  }
+
+  function goToDetails(id) {
+    navigate(`/system/posts/${id}`);
   }
   return (
     <>
@@ -205,7 +211,10 @@ export default function PostCard({
               <span>{commentsCount} comments</span>
 
               {details ? (
-                <button className="cursor-pointer rounded-md px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff] hover:underline">
+                <button
+                  onClick={() => goToDetails(_id)}
+                  className="cursor-pointer rounded-md px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff] hover:underline"
+                >
                   <i className="fa-regular fa-eye"></i>
                 </button>
               ) : (

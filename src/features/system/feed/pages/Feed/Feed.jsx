@@ -1,45 +1,23 @@
 import { Button, Dropdown, DropdownItem, Textarea } from "flowbite-react";
 import SuggestedFriends from "../../components/Suggested-Friends/SuggestedFriends";
-import { useContext, useEffect, useState } from "react";
-import axios from "axios";
-import { API_URL } from "../../../../../shared/consts/Constants";
+import { useContext } from "react";
+
 import PostsList from "../../components/Posts-list/PostsList";
 import PostCardLoader from "../../../../../shared/skeletons/post/Post-Card-Loader/PostCardLoader";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
+import { useQuery } from "@tanstack/react-query";
+import { getAllPosts } from "../../services/Posts.service";
 
 export default function Feed() {
-  const [posts, setPosts] = useState([]);
-  const [postsLoading, setPostsLoading] = useState([]);
+  const { data: posts = [], isLoading } = useQuery({
+    queryKey: ["all-posts"],
+    queryFn: getAllPosts,
+    select: (data) => data.data.data.posts,
+  });
 
   const {
     loggedUser: { username, name, photo },
   } = useContext(authContext);
-
-  async function getAllPosts() {
-    setPostsLoading(true);
-    try {
-      const result = await axios.request({
-        method: "GET",
-        url: `${API_URL}/posts`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-      setPosts(result.data.data.posts);
-    } catch (error) {
-      setPosts([]);
-    } finally {
-      setPostsLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    function callApi() {
-      getAllPosts();
-    }
-
-    callApi();
-  }, []);
 
   return (
     <section className="grid grid-cols-1 xl:grid-cols-4 gap-4">
@@ -130,7 +108,7 @@ export default function Feed() {
         </div>
 
         {/* Posts */}
-        {postsLoading ? <PostCardLoader /> : <PostsList posts={posts} />}
+        {isLoading ? <PostCardLoader /> : <PostsList posts={posts} />}
       </div>
     </section>
   );
