@@ -5,11 +5,19 @@ import { useContext } from "react";
 import PostsList from "../../components/Posts-list/PostsList";
 import PostCardLoader from "../../../../../shared/skeletons/post/Post-Card-Loader/PostCardLoader";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
-import { useQuery } from "@tanstack/react-query";
-import { getAllPosts } from "../../services/Posts.service";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  bookmarkPost,
+  deletePost,
+  getAllPosts,
+} from "../../services/Posts.service";
 
 export default function Feed() {
-  const { data: posts = [], isLoading } = useQuery({
+  const {
+    data: posts = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["all-posts"],
     queryFn: getAllPosts,
     select: (data) => data.data.data.posts,
@@ -18,6 +26,24 @@ export default function Feed() {
   const {
     loggedUser: { username, name, photo },
   } = useContext(authContext);
+
+  const { mutate: deletePostMutation } = useMutation({
+    mutationFn: deletePost_,
+    onSuccess: refetch,
+  });
+
+  async function deletePost_(postId) {
+    await deletePost(postId);
+  }
+
+  const { mutate: bookmarkPostMutation } = useMutation({
+    mutationFn: bookmarkPost_,
+    onSuccess: refetch,
+  });
+
+  async function bookmarkPost_(postId) {
+    await bookmarkPost(postId);
+  }
 
   return (
     <section className="grid grid-cols-1 xl:grid-cols-4 gap-4">
@@ -108,7 +134,15 @@ export default function Feed() {
         </div>
 
         {/* Posts */}
-        {isLoading ? <PostCardLoader /> : <PostsList posts={posts} />}
+        {isLoading ? (
+          <PostCardLoader />
+        ) : (
+          <PostsList
+            posts={posts}
+            onDelete={deletePostMutation}
+            onBookmark={bookmarkPostMutation}
+          />
+        )}
       </div>
     </section>
   );

@@ -1,9 +1,16 @@
 import { getTimeAgo } from "../../../../../shared/utils/date";
+import { useNavigate } from "react-router";
 
 export default function NotificationCard({
   notification: { actor, type, isRead, entity, createdAt },
   update,
 }) {
+  const navigate = useNavigate();
+
+  function goToDetails(id) {
+    navigate(`/system/posts/${id}`);
+  }
+
   return (
     <article
       className={`group relative flex gap-3 rounded-xl border mb-4 p-3 transition sm:rounded-2xl sm:p-4 border-[#dbeafe] ${!isRead ? "bg-[#edf4ff]" : "bg-white"}`}
@@ -58,7 +65,10 @@ export default function NotificationCard({
             <span className="text-xs font-semibold text-slate-500">
               {getTimeAgo(createdAt)}
             </span>
-            <button className="rounded-md px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]">
+            <button
+              onClick={() => goToDetails(entity._id)}
+              className="rounded-md px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]"
+            >
               <i className="fa-solid fa-eye"></i>
             </button>
             {!isRead ? (

@@ -19,3 +19,21 @@ export async function getSinglePost(id) {
     },
   });
 }
+export async function deletePost(id) {
+  return await axios.request({
+    method: "DELETE",
+    url: `${API_URL}/posts/${id}`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}
+export async function bookmarkPost(id) {
+  return await axios.request({
+    method: "PUT",
+    url: `${API_URL}/posts/${id}/bookmark`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}

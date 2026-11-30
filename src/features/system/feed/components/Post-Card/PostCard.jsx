@@ -21,6 +21,8 @@ export default function PostCard({
     topComment,
   },
   details,
+  onDelete,
+  onBookmark,
 }) {
   const { loggedUser } = useContext(authContext);
   const [openLikesModal, setOpenLikesModel] = useState(false);
@@ -88,13 +90,35 @@ export default function PostCard({
             </div>
 
             <div className="relative flex">
-              <button className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                <i className="fa-regular fa-bookmark"></i>
+              <button
+                onClick={onBookmark}
+                className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                {bookmarked ? (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    class=""
+                  >
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    <line x1="3" y1="3" x2="21" y2="21"></line>
+                  </svg>
+                ) : (
+                  <i className="fa-regular fa-bookmark"></i>
+                )}
               </button>
 
               {loggedUser._id === user._id ? (
                 <>
-                  <button className="rounded-md px-2 py-1 text-xs font-bold text-gray-400 transition hover:text-red-500">
+                  <button
+                    onClick={onDelete}
+                    className="rounded-md px-2 py-1 text-xs font-bold text-gray-400 transition hover:text-red-500"
+                  >
                     <i className="fa-solid fa-trash"></i>
                   </button>
 
@@ -154,7 +178,10 @@ export default function PostCard({
                   </p>
                 </div>
 
-                <button className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]">
+                <button
+                  onClick={() => goToDetails(sharedPost._id)}
+                  className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-[#1877f2] hover:bg-[#e7f3ff]"
+                >
                   <span className="hidden sm:inline">Original Post</span>
                   <i className="fa-solid fa-arrow-up-right-from-square"></i>
                 </button>

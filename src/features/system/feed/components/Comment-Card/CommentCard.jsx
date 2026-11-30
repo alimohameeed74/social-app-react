@@ -4,6 +4,7 @@ import { getTimeAgo } from "../../../../../shared/utils/date";
 import CommentReplies from "../Comment-Replies/CommentReplies";
 
 export default function CommentCard({
+  onDelete,
   comment: {
     _id: commentId,
     content,
@@ -47,7 +48,10 @@ export default function CommentCard({
               <div className="flex">
                 {commentCreator._id === _id ? (
                   <>
-                    <button className="cursor-pointer text-xs me-1 ">
+                    <button
+                      onClick={onDelete}
+                      className="cursor-pointer text-xs me-1 "
+                    >
                       <i className="fa-solid fa-trash hover:text-red-500 text-gray-400"></i>
                     </button>
                     <button className="cursor-pointer text-xs ">
@@ -70,7 +74,7 @@ export default function CommentCard({
               <img
                 alt="Reply"
                 className="mt-1.5 max-h-44 w-full rounded-md object-cover"
-                src="https://pub-3cba56bacf9f4965bbb0989e07dada12.r2.dev/linked-posts/1795555672070-a0b77b98-b4ec-4356-bd31-ad3e2c310705-avatar-1.webp"
+                src={image}
               />
             ) : (
               <></>
