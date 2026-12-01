@@ -1,6 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router";
-import { getSinglePost } from "../../services/Posts.service";
+import {
+  bookmarkPost,
+  deletePost,
+  getSinglePost,
+} from "../../services/Posts.service";
 import PostCard from "../../components/Post-Card/PostCard";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
 import PostCardLoader from "../../../../../shared/skeletons/post/Post-Card-Loader/PostCardLoader";
@@ -8,11 +12,33 @@ import PostCardLoader from "../../../../../shared/skeletons/post/Post-Card-Loade
 export default function PostDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data: post = null, isLoading } = useQuery({
+  const {
+    data: post = null,
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["postDetails", id],
     queryFn: () => getSinglePost(id),
     select: (data) => data.data.data.post,
   });
+
+  const { mutate: deletePostMutation } = useMutation({
+    mutationFn: deletePost_,
+    onSuccess: () => navigate("/system/feed"),
+  });
+
+  async function deletePost_() {
+    await deletePost(id);
+  }
+
+  const { mutate: bookmarkPostMutation } = useMutation({
+    mutationFn: bookmarkPost_,
+    onSuccess: refetch,
+  });
+
+  async function bookmarkPost_() {
+    await bookmarkPost(id);
+  }
 
   function back() {
     navigate("/system/feed");
@@ -47,7 +73,12 @@ export default function PostDetails() {
               Back{" "}
             </button>
             {post ? (
-              <PostCard details={false} post={post} />
+              <PostCard
+                details={false}
+                post={post}
+                onBookmark={bookmarkPostMutation}
+                onDelete={deletePostMutation}
+              />
             ) : (
               <AlertMess mess={"Post not found"} status={"warning"} />
             )}

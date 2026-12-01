@@ -6,9 +6,9 @@ import ErrorMsg from "../../../../shared/components/Error-Message/ErrorMsg";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import axios from "axios";
-import { API_URL } from "../../../../shared/consts/Constants";
 import { toasterContext } from "../../../../shared/contexts/ToastContext/ToastContext";
+import { useMutation } from "@tanstack/react-query";
+import { signup } from "../../services/auth.service";
 
 const registerSchema = z
   .object({
@@ -55,7 +55,7 @@ export default function Signup() {
   const {
     register,
     handleSubmit,
-    formState: { errors, touchedFields, isValid, isSubmitting },
+    formState: { errors, touchedFields, isValid },
     reset,
   } = useForm({
     defaultValues: {
@@ -78,19 +78,20 @@ export default function Signup() {
     setShowRePassword(!showRePassword);
   }
 
-  async function createAccount(data) {
-    hideToast();
-    try {
-      const result = await axios.request({
-        method: "POST",
-        url: `${API_URL}/users/signup`,
-        data: data,
-      });
+  const { mutate, isPending } = useMutation({
+    mutationFn: createAccount,
+    onSuccess: (result) => {
       showToast(true, result.data.message);
       navigate("/auth");
-    } catch (error) {
+    },
+    onError: (error) => {
       showToast(false, error.response.data.message);
-    }
+    },
+  });
+
+  async function createAccount(data) {
+    hideToast();
+    return await signup(data);
   }
 
   function resetForm() {
@@ -110,7 +111,7 @@ export default function Signup() {
         </p>
 
         <form
-          onSubmit={handleSubmit(createAccount)}
+          onSubmit={handleSubmit(mutate)}
           className="py-3 h-125 overflow-y-auto scrollbar-none"
         >
           {/* Full Name */}
@@ -248,11 +249,11 @@ export default function Signup() {
           {/* Actions */}
           <div className="flex justify-between items-center">
             <Button
-              disabled={!isValid || isSubmitting}
+              disabled={!isValid || isPending}
               type="submit"
               className="text-white bg-brand box-border disabled:cursor-not-allowed! disabled:bg-gray-600! border border-transparent hover:bg-brand-strong shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5"
             >
-              {isSubmitting ? (
+              {isPending ? (
                 <>
                   <Spinner
                     size="sm"

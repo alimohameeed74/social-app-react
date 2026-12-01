@@ -6,9 +6,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import ErrorMsg from "../../../../shared/components/Error-Message/ErrorMsg";
 import { toasterContext } from "../../../../shared/contexts/ToastContext/ToastContext";
-import axios from "axios";
-import { API_URL } from "../../../../shared/consts/Constants";
+
 import { authContext } from "../../../../shared/contexts/AuthContext/AuthContext";
+import { useMutation } from "@tanstack/react-query";
+import { signin } from "../../services/auth.service";
 
 const loginSchema = z.object({
   email: z.email("Please enter a valid email.").nonempty("Email is Required."),
@@ -31,7 +32,7 @@ export default function Signin() {
     handleSubmit,
     register,
     reset,
-    formState: { isValid, isSubmitting, errors, touchedFields },
+    formState: { isValid, errors, touchedFields },
   } = useForm({
     defaultValues: {
       email: "",
@@ -41,25 +42,26 @@ export default function Signin() {
     resolver: zodResolver(loginSchema),
   });
 
+  const { mutate, isPending } = useMutation({
+    mutationFn: submit,
+    onSuccess: (result) => {
+      showToast(true, result.data.message);
+      localStorage.setItem("token_", result.data.data.token);
+      setUserInfo(result.data.data.user);
+      navigate("/system");
+    },
+    onError: (error) => {
+      showToast(false, error.response.data.message);
+    },
+  });
+
   function togglePassword() {
     setShowPassword(!showPassword);
   }
 
   async function submit(data) {
     hideToast();
-    try {
-      const result = await axios.request({
-        method: "POST",
-        url: `${API_URL}/users/signin`,
-        data: data,
-      });
-      showToast(true, result.data.message);
-      localStorage.setItem("token_", result.data.data.token);
-      setUserInfo(result.data.data.user);
-      navigate("/system");
-    } catch (error) {
-      showToast(false, error.response.data.message);
-    }
+    return await signin(data);
   }
 
   function resetForm() {
@@ -77,7 +79,7 @@ export default function Signin() {
         </p>
 
         <form
-          onSubmit={handleSubmit(submit)}
+          onSubmit={handleSubmit(mutate)}
           className="py-3 h-fit overflow-y-auto scrollbar-none"
         >
           {/* Email */}
@@ -121,11 +123,11 @@ export default function Signin() {
           {/* Actions */}
           <div className="flex justify-between items-center">
             <Button
-              disabled={!isValid || isSubmitting}
+              disabled={!isValid || isPending}
               type="submit"
               className="text-white bg-brand box-border disabled:cursor-not-allowed! disabled:bg-gray-600! border border-transparent hover:bg-brand-strong shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5"
             >
-              {isSubmitting ? (
+              {isPending ? (
                 <>
                   <Spinner
                     size="sm"
