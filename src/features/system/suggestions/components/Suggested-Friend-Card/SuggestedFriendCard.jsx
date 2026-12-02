@@ -1,6 +1,11 @@
-import { Button } from "flowbite-react";
+import { Button, Spinner } from "flowbite-react";
 
-export default function SuggestedFriendCard({ suggestion }) {
+export default function SuggestedFriendCard({
+  suggestion,
+  followUnfollow,
+  isPending,
+  isFollowed,
+}) {
   return (
     <div className="border border-gray-200 p-2.5 rounded-xl bg-white flex flex-col mb-2">
       <div className="flex items-center justify-between gap-2">
@@ -22,9 +27,26 @@ export default function SuggestedFriendCard({ suggestion }) {
             </p>
           </div>
         </button>
-        <Button className="inline-flex! items-center! gap-1! rounded-full! border-0! bg-[#e7f3ff]! px-3! py-1! text-xs! font-bold! text-[#1877f2]! transition! hover:bg-[#d8ebff]! disabled:opacity-50! cursor-pointer!">
-          <i className="fa-solid fa-user-plus"></i>
-          Follow
+        <Button
+          onClick={followUnfollow}
+          disabled={isPending}
+          className="inline-flex! items-center! gap-1! rounded-full! border-0! bg-[#e7f3ff]! px-3! py-1! text-xs! font-bold! text-[#1877f2]! transition! hover:bg-[#d8ebff]! disabled:opacity-50! cursor-pointer!"
+        >
+          {isPending ? (
+            <>
+              <Spinner
+                size="sm"
+                aria-label="Info spinner example"
+                className="me-3"
+                light
+              />
+            </>
+          ) : (
+            <i
+              className={`fa-solid ${isFollowed ? "fa-check" : "fa-user-plus"}`}
+            ></i>
+          )}
+          {isFollowed ? "Following" : "Follow"}
         </Button>
       </div>
       <div className="mt-2 flex items-center gap-2 text-[11px] font-normal">

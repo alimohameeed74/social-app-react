@@ -1,16 +1,15 @@
 import { Button, Spinner } from "flowbite-react";
 import NotificationCard from "../../components/Notification-Card/NotificationCard";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import NotificationCardLoader from "../../../../../shared/skeletons/notification/Notification-Card-Loader/NotificationCardLoader";
-import { API_URL } from "../../../../../shared/consts/Constants";
-import axios from "axios";
-import { useQuery } from "@tanstack/react-query";
-import { getNotifications } from "../../services/Notifications.service";
+
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  getNotifications,
+  markAllAsRead,
+  markNotificationAsRead,
+} from "../../services/Notifications.service";
 
 export default function Notifications() {
-  const [readAllLoading, setReadAllLoading] = useState(false);
-  const navigate = useNavigate();
   const {
     data: notifications = [],
     isLoading,
@@ -21,39 +20,14 @@ export default function Notifications() {
     select: (data) => data.data.data.notifications,
   });
 
-  async function markAllAsRead() {
-    setReadAllLoading(true);
-    try {
-      await axios.request({
-        method: "PATCH",
-        url: `${API_URL}/notifications/read-all`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-
-      refetch();
-    } catch (error) {
-      //
-    } finally {
-      setReadAllLoading(false);
-    }
-  }
-
-  async function markNotificationAsRead(id) {
-    try {
-      await axios.request({
-        method: "PATCH",
-        url: `${API_URL}/notifications/${id}/read`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-      refetch();
-    } catch (error) {
-      //
-    }
-  }
+  const { mutate: markAll, isPending } = useMutation({
+    mutationFn: markAllAsRead,
+    onSuccess: refetch,
+  });
+  const { mutate: markOne } = useMutation({
+    mutationFn: (id) => markNotificationAsRead(id),
+    onSuccess: refetch,
+  });
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white shadow-sm sm:rounded-2xl">
@@ -69,11 +43,11 @@ export default function Notifications() {
           </div>
           {notifications.length !== 0 ? (
             <Button
-              onClick={markAllAsRead}
-              disabled={readAllLoading}
+              onClick={markAll}
+              disabled={isPending}
               className="w-full items-center justify-center gap-2 rounded-lg border border-slate-200! bg-slate-50! px-3 py-2 text-sm font-bold text-slate-700! transition hover:bg-slate-100! disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto inline-flex"
             >
-              {readAllLoading ? (
+              {isPending ? (
                 <Spinner
                   size="sm"
                   aria-label="Info spinner example"
@@ -111,7 +85,7 @@ export default function Notifications() {
                   <NotificationCard
                     key={notification._id}
                     notification={notification}
-                    update={() => markNotificationAsRead(notification._id)}
+                    update={() => markOne(notification._id)}
                   />
                 ))}
               </>

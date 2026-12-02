@@ -4,15 +4,32 @@ import { useNavigate } from "react-router";
 
 import SuggestionCardLoader from "../../../../../shared/skeletons/suggestions/Suggestion-Card-Loader/SuggestionCardLoader";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
-import { useQuery } from "@tanstack/react-query";
-import { getSuggestions } from "../../../suggestions/services/Suggestions.service";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  followUnfollowUser,
+  getSuggestions,
+} from "../../../suggestions/services/Suggestions.service";
+import { useState } from "react";
 
 export default function SuggestedFriends() {
   const navigate = useNavigate();
-  const { data: suggestions = [], isLoading } = useQuery({
+  const [isFollowed, setIsFollowed] = useState(false);
+  const {
+    data: suggestions = [],
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["all-suggestions"],
     queryFn: () => getSuggestions(10),
     select: (data) => data.data.data.suggestions,
+  });
+
+  const { mutate, isPending, variables } = useMutation({
+    mutationFn: (userId) => followUnfollowUser(userId),
+    onSuccess: (result) => {
+      setIsFollowed(result.data.data.following);
+      refetch();
+    },
   });
 
   function navigateToSuggestions() {
@@ -50,6 +67,9 @@ export default function SuggestedFriends() {
                   <SuggestedFriendCard
                     key={suggestion._id}
                     suggestion={suggestion}
+                    followUnfollow={() => mutate(suggestion._id)}
+                    isPending={isPending && variables === suggestion._id}
+                    isFollowed={isFollowed && variables === suggestion._id}
                   />
                 ))}
               </>

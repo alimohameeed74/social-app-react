@@ -10,3 +10,23 @@ export async function getNotifications() {
     },
   });
 }
+
+export async function markAllAsRead() {
+  return await axios.request({
+    method: "PATCH",
+    url: `${API_URL}/notifications/read-all`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}
+
+export async function markNotificationAsRead(id) {
+  return await axios.request({
+    method: "PATCH",
+    url: `${API_URL}/notifications/${id}/read`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}

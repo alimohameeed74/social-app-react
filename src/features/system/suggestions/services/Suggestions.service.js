@@ -10,3 +10,13 @@ export async function getSuggestions(counter) {
     },
   });
 }
+
+export async function followUnfollowUser(userId) {
+  return await axios.request({
+    url: `${API_URL}/users/${userId}/follow`,
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}
