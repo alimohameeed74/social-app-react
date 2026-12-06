@@ -2,7 +2,11 @@ import CommentCard from "../Comment-Card/CommentCard";
 import CommentCardLoader from "../../../../../shared/skeletons/comment/Comment-Card-Loader/CommentCardLoader";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { deleteComment, getComments } from "../../services/Comments.service";
+import {
+  deleteComment,
+  getComments,
+  likeUnlikeComment,
+} from "../../services/Comments.service";
 import CreateCommentForm from "../Create-Comment-Form/CreateCommentForm";
 
 export default function PostComments({ postId }) {
@@ -23,6 +27,15 @@ export default function PostComments({ postId }) {
 
   async function deleteComment_(commentId) {
     await deleteComment(postId, commentId);
+  }
+
+  const { mutate: likeUnlikeCommentMutation } = useMutation({
+    mutationFn: likeUnlikeComment_,
+    onSuccess: refetch,
+  });
+
+  async function likeUnlikeComment_(commentId) {
+    await likeUnlikeComment(postId, commentId);
   }
 
   return (
@@ -46,6 +59,7 @@ export default function PostComments({ postId }) {
                 comment={comment}
                 key={comment._id}
                 onDelete={() => mutate(comment._id)}
+                onLikeUnlike={() => likeUnlikeCommentMutation(comment._id)}
               />
             ))
           )}

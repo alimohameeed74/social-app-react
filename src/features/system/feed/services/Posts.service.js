@@ -37,3 +37,15 @@ export async function bookmarkPost(id) {
     },
   });
 }
+
+export async function likeUnlikePost(postId) {
+  return axios.request({
+    method: "PUT",
+    url: `${API_URL}/posts/${postId}/like`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}
+
+// getPostLikes{}

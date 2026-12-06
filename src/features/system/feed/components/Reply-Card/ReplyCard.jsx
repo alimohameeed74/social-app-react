@@ -3,7 +3,8 @@ import { getTimeAgo } from "../../../../../shared/utils/date";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
 
 export default function ReplyCard({
-  reply: { content, commentCreator, createdAt, likesCount, image },
+  reply: { content, commentCreator, createdAt, likesCount, image, likes },
+  onLikeUnlike,
 }) {
   const {
     loggedUser: { _id },
@@ -51,7 +52,10 @@ export default function ReplyCard({
             <></>
           )}
           <div className="mt-1.5 flex items-center justify-between px-1">
-            <button className="text-xs font-semibold hover:underline disabled:opacity-60 text-slate-500">
+            <button
+              onClick={onLikeUnlike}
+              className={`text-xs font-semibold hover:underline disabled:opacity-60 ${likes.includes(_id) ? "text-[#1877f2]" : "text-slate-500"}`}
+            >
               Like ({likesCount})
             </button>
           </div>

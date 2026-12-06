@@ -1,6 +1,11 @@
 import PostCard from "../Post-Card/PostCard";
 
-export default function PostsList({ posts, onDelete, onBookmark }) {
+export default function PostsList({
+  posts,
+  onDelete,
+  onBookmark,
+  onLikeUnlike,
+}) {
   if (posts.length === 0)
     return (
       <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center text-sm text-slate-500 shadow-sm">
@@ -17,6 +22,7 @@ export default function PostsList({ posts, onDelete, onBookmark }) {
             details={true}
             onDelete={() => onDelete(post._id)}
             onBookmark={() => onBookmark(post._id)}
+            onLikeUnlike={() => onLikeUnlike(post._id)}
           />
         ))}
       </div>

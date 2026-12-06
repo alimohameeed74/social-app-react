@@ -19,10 +19,12 @@ export default function PostCard({
     commentsCount,
     sharesCount,
     topComment,
+    likes,
   },
   details,
   onDelete,
   onBookmark,
+  onLikeUnlike,
 }) {
   const { loggedUser } = useContext(authContext);
   const [openLikesModal, setOpenLikesModel] = useState(false);
@@ -254,7 +256,10 @@ export default function PostCard({
         <div className="mx-4 border-t border-slate-200"></div>
 
         <div className="grid grid-cols-3 gap-1 p-1">
-          <button className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md p-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2 sm:text-sm">
+          <button
+            onClick={onLikeUnlike}
+            className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-md p-2 text-xs font-semibold ${likes.includes(loggedUser._id) ? "bg-[#e7f3ff] text-[#1877f2]" : "text-slate-600"}  transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2 sm:text-sm`}
+          >
             <i className="fa-regular fa-thumbs-up"></i>
             <span>Like</span>
           </button>

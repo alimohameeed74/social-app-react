@@ -4,6 +4,7 @@ import {
   bookmarkPost,
   deletePost,
   getSinglePost,
+  likeUnlikePost,
 } from "../../services/Posts.service";
 import PostCard from "../../components/Post-Card/PostCard";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
@@ -38,6 +39,14 @@ export default function PostDetails() {
 
   async function bookmarkPost_() {
     await bookmarkPost(id);
+  }
+
+  const { mutate: likeUnlikePostMutation } = useMutation({
+    mutationFn: likeUnlikePost_,
+    onSuccess: refetch,
+  });
+  async function likeUnlikePost_() {
+    await likeUnlikePost(id);
   }
 
   function back() {
@@ -78,6 +87,7 @@ export default function PostDetails() {
                 post={post}
                 onBookmark={bookmarkPostMutation}
                 onDelete={deletePostMutation}
+                onLikeUnlike={likeUnlikePostMutation}
               />
             ) : (
               <AlertMess mess={"Post not found"} status={"warning"} />

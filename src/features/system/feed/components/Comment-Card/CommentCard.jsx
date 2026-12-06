@@ -5,6 +5,7 @@ import CommentReplies from "../Comment-Replies/CommentReplies";
 
 export default function CommentCard({
   onDelete,
+  onLikeUnlike,
   comment: {
     _id: commentId,
     content,
@@ -85,7 +86,10 @@ export default function CommentCard({
               <span className="text-xs font-semibold text-slate-400">
                 {getTimeAgo(createdAt)}
               </span>
-              <button className="text-xs font-semibold hover:underline disabled:opacity-60 text-slate-500">
+              <button
+                onClick={onLikeUnlike}
+                className={`text-xs font-semibold hover:underline disabled:opacity-60 ${likes.includes(_id) ? "text-[#1877f2]" : "text-slate-500"}`}
+              >
                 Like ({likes.length})
               </button>
               <button

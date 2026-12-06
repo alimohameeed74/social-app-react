@@ -29,3 +29,12 @@ export async function deleteComment(postId, commentId) {
     },
   });
 }
+export async function likeUnlikeComment(postId, commentId) {
+  return await axios.request({
+    method: "PUT",
+    url: `${API_URL}/posts/${postId}/comments/${commentId}/like`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}

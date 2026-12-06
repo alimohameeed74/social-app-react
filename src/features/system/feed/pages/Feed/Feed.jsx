@@ -10,6 +10,7 @@ import {
   bookmarkPost,
   deletePost,
   getAllPosts,
+  likeUnlikePost,
 } from "../../services/Posts.service";
 
 export default function Feed() {
@@ -43,6 +44,14 @@ export default function Feed() {
 
   async function bookmarkPost_(postId) {
     await bookmarkPost(postId);
+  }
+  const { mutate: likeUnlikePostMutation } = useMutation({
+    mutationFn: likeUnlikePost_,
+    onSuccess: refetch,
+  });
+
+  async function likeUnlikePost_(postId) {
+    await likeUnlikePost(postId);
   }
 
   return (
@@ -141,6 +150,7 @@ export default function Feed() {
             posts={posts}
             onDelete={deletePostMutation}
             onBookmark={bookmarkPostMutation}
+            onLikeUnlike={likeUnlikePostMutation}
           />
         )}
       </div>
