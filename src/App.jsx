@@ -13,6 +13,7 @@ import AuthGuard from "./shared/protected-routes/AuthGuard";
 import GuestGuard from "./shared/protected-routes/GuestGuard";
 import Suggestions from "./features/system/suggestions/pages/Suggestions/Suggestions";
 import PostDetails from "./features/system/feed/pages/Post-Details/PostDetails";
+import ChangePassword from "./features/auth/pages/Change-Password/ChangePassword";
 
 const routes = createBrowserRouter([
   {
@@ -71,6 +72,14 @@ const routes = createBrowserRouter([
           {
             path: "profile",
             element: <Profile />,
+          },
+          {
+            path: "profile/:id",
+            element: <Profile />,
+          },
+          {
+            path: "change-password",
+            element: <ChangePassword />,
           },
           {
             path: "notifications",

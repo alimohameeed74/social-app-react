@@ -39,7 +39,7 @@ export async function bookmarkPost(id) {
 }
 
 export async function likeUnlikePost(postId) {
-  return axios.request({
+  return await axios.request({
     method: "PUT",
     url: `${API_URL}/posts/${postId}/like`,
     headers: {
@@ -48,4 +48,12 @@ export async function likeUnlikePost(postId) {
   });
 }
 
-// getPostLikes{}
+export async function getPostLikes(postId) {
+  return await axios.request({
+    method: "GET",
+    url: `${API_URL}/posts/${postId}/likes?page=1&limit=20`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}

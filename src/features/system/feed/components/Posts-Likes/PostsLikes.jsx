@@ -1,41 +1,18 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { API_URL } from "../../../../../shared/consts/Constants";
 import LikeCard from "../Like-Card/LikeCard";
 import LikeCardLoader from "../../../../../shared/skeletons/likes/Like-Card-Loader/LikeCardLoader";
+import { useQuery } from "@tanstack/react-query";
+import { getPostLikes } from "../../services/Posts.service";
 
 export default function PostsLikes({ id }) {
-  const [likes, setLikes] = useState([]);
-  const [likesLoading, setLikesLoading] = useState([]);
+  const { data: likes = [], isLoading } = useQuery({
+    queryKey: ["all-post-likes", id],
+    queryFn: () => getPostLikes(id),
+    select: (data) => data.data.data.likes,
+  });
 
-  async function getPostLikes() {
-    setLikesLoading(true);
-    try {
-      const result = await axios.request({
-        method: "GET",
-        url: `${API_URL}/posts/${id}/likes?page=1&limit=20`,
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token_")}`,
-        },
-      });
-      setLikes(result.data.data.likes);
-    } catch (error) {
-      setLikes([]);
-    } finally {
-      setLikesLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    function callApi() {
-      getPostLikes();
-    }
-
-    callApi();
-  }, []);
   return (
     <div className="mb-4 px-4">
-      {likesLoading ? (
+      {isLoading ? (
         <LikeCardLoader />
       ) : (
         <>

@@ -1,12 +1,13 @@
 import { Button } from "flowbite-react";
 import { useContext, useState } from "react";
 import logo from "../../assets/favicon.png";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { authContext } from "../../shared/contexts/AuthContext/AuthContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { loggedUser, logout } = useContext(authContext);
+  const navigate = useNavigate();
 
   function toggleUserMenue() {
     setIsOpen(!isOpen);
@@ -98,11 +99,17 @@ export default function Navbar() {
                 isOpen ? "flex" : "hidden"
               }`}
             >
-              <span className="mb-2 p-2 hover:bg-gray-300 rounded-lg w-full">
+              <span
+                onClick={() => navigate("/system/profile")}
+                className="mb-2 p-2 hover:bg-gray-300 rounded-lg w-full"
+              >
                 <i className="fa-regular fa-user"></i> Profile
               </span>
 
-              <span className="mb-2 p-2 hover:bg-gray-300 rounded-lg w-full">
+              <span
+                onClick={() => navigate("/system/change-password")}
+                className="mb-2 p-2 hover:bg-gray-300 rounded-lg w-full"
+              >
                 <i className="fa-solid fa-user-shield"></i> Change Password
               </span>
 
