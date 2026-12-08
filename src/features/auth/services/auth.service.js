@@ -16,4 +16,13 @@ export async function signup(data) {
   });
 }
 
-// changepassword(){}
+export async function changePassword(data) {
+  return await axios.request({
+    method: "PATCH",
+    url: `${API_URL}/users/change-password`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+    data: data,
+  });
+}
