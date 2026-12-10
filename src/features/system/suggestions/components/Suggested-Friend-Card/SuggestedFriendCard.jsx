@@ -1,4 +1,5 @@
 import { Button, Spinner } from "flowbite-react";
+import { useNavigate } from "react-router";
 
 export default function SuggestedFriendCard({
   suggestion,
@@ -6,10 +7,13 @@ export default function SuggestedFriendCard({
   isPending,
   isFollowed,
 }) {
+  const navigate = useNavigate();
+
   return (
     <div className="border border-gray-200 p-2.5 rounded-xl bg-white flex flex-col mb-2">
       <div className="flex items-center justify-between gap-2">
         <button
+          onClick={() => navigate(`/system/profile/${suggestion._id}`)}
           type="button"
           className="flex min-w-0 items-center gap-2 rounded-lg px-1 py-1 text-left transition hover:bg-slate-50 cursor-pointer"
         >

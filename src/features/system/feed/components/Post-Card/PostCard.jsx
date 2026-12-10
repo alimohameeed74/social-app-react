@@ -3,7 +3,7 @@ import { getTimeAgo } from "../../../../../shared/utils/date";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
 import LikesModal from "../../../../../shared/components/Likes-Modal/LikesModal";
 import PostComments from "../Post-Comments/PostComments";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 export default function PostCard({
   post: {
@@ -50,24 +50,21 @@ export default function PostCard({
       <article className="mb-3 rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="p-4">
           <div className="flex items-center gap-3">
-            <a
-              className="shrink-0"
-              href="/main/profile/6afcb1c9fbc846000b496cff"
-            >
+            <Link className="shrink-0" to={`/system/profile/${user._id}`}>
               <img
                 className="h-11 w-11 rounded-full object-cover"
                 alt={user.name}
                 src={user.photo}
               />
-            </a>
+            </Link>
 
             <div className="min-w-0 flex-1">
-              <a
+              <Link
                 className="truncate text-sm font-bold text-foreground hover:underline"
-                href="/main/profile/6afcb1c9fbc846000b496cff"
+                to={`/system/profile/${user._id}`}
               >
                 {user.name}
-              </a>
+              </Link>
 
               <div className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
                 @{user.username} ·
@@ -172,9 +169,12 @@ export default function PostCard({
                 />
 
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-slate-900">
+                  <Link
+                    to={`/system/profile/${sharedPost.user._id}`}
+                    className="truncate text-sm font-bold text-slate-900 hover:underline"
+                  >
                     {sharedPost.user.name}
-                  </p>
+                  </Link>
                   <p className="truncate text-xs text-slate-500">
                     @{sharedPost.user.username}
                   </p>
@@ -291,11 +291,14 @@ export default function PostCard({
                 src={topComment.commentCreator.photo}
               />
               <div className="min-w-0 flex-1 rounded-2xl bg-white px-3 py-2">
-                <p className="truncate text-xs font-bold text-slate-900">
+                <Link
+                  to={`/system/profile/${topComment.commentCreator._id}`}
+                  className="truncate text-xs font-bold text-slate-900 hover:underline"
+                >
                   {topComment.commentCreator._id === loggedUser._id
                     ? `${topComment.commentCreator.name} (You)`
                     : topComment.commentCreator.name}
-                </p>
+                </Link>
                 <p className="mt-0.5 whitespace-pre-wrap text-sm text-slate-700 truncate">
                   {topComment.content}
                 </p>

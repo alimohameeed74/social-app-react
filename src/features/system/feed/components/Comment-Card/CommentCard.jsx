@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
 import { getTimeAgo } from "../../../../../shared/utils/date";
 import CommentReplies from "../Comment-Replies/CommentReplies";
+import { Link } from "react-router";
 
 export default function CommentCard({
   onDelete,
@@ -37,11 +38,14 @@ export default function CommentCard({
           <div className="relative max-w-full rounded-2xl bg-[#f0f2f5] px-3 py-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-xs font-bold text-slate-900">
+                <Link
+                  to={`/system/profile/${commentCreator._id}`}
+                  className="text-xs font-bold text-slate-900 hover:underline"
+                >
                   {commentCreator._id === _id
                     ? `${commentCreator.name} (You)`
                     : commentCreator.name}
-                </p>
+                </Link>
                 <p className="text-xs text-slate-500">
                   @{commentCreator.username}
                 </p>

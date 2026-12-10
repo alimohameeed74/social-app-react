@@ -16,7 +16,11 @@ export default function NotificationCard({
       className={`group relative flex gap-3 rounded-xl border mb-4 p-3 transition sm:rounded-2xl sm:p-4 border-[#dbeafe] ${!isRead ? "bg-[#edf4ff]" : "bg-white"}`}
     >
       <div className="relative shrink-0">
-        <button type="button" className="block cursor-pointer">
+        <button
+          onClick={() => navigate(`/system/profile/${actor._id}`)}
+          type="button"
+          className="block cursor-pointer"
+        >
           <img
             className="h-11 w-11 rounded-full object-cover"
             alt={actor.name}
