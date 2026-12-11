@@ -3,7 +3,7 @@ import { HiInformationCircle } from "react-icons/hi";
 export default function AlertMess({ mess, status }) {
   return (
     <Alert color={status} icon={HiInformationCircle}>
-      {mess}.
+      <span className="font-medium">{mess}.</span>
     </Alert>
   );
 }

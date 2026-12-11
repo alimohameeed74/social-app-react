@@ -57,3 +57,13 @@ export async function getPostLikes(postId) {
     },
   });
 }
+
+export async function getUserPosts(id) {
+  return await axios.request({
+    method: "GET",
+    url: `${API_URL}/users/${id}/posts`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+  });
+}

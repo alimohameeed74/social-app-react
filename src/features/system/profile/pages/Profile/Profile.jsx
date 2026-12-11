@@ -7,6 +7,7 @@ import { getProfile } from "../../services/Profile.Service";
 import { followUnfollowUser } from "../../../suggestions/services/Suggestions.service";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
 import ProfileHeaderLoader from "../../../../../shared/skeletons/profile/ProfileHeaderLoader";
+import ProfilePosts from "../../components/Profile-Posts/ProfilePosts";
 export default function Profile() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -48,6 +49,7 @@ export default function Profile() {
                 followUnfollow={() => mutate(profile.user._id)}
               />
               {/* <PostsList /> */}
+              <ProfilePosts id={id ? id : _id} />
             </>
           ) : (
             <AlertMess mess={"User Not Found"} status={"warning"} />
