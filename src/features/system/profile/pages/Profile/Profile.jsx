@@ -15,6 +15,7 @@ export default function Profile() {
     loggedUser: { _id },
   } = useContext(authContext);
 
+
   const {
     data: profile = null,
     isLoading,
