@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
 import ProfileHeader from "../../components/Profile-Header/ProfileHeader";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { getProfile } from "../../services/Profile.Service";
+import { getProfile } from "../../services/Profile.service";
 import { followUnfollowUser } from "../../../suggestions/services/Suggestions.service";
 import AlertMess from "../../../../../shared/components/Alert-Mess/AlertMess";
 import ProfileHeaderLoader from "../../../../../shared/skeletons/profile/ProfileHeaderLoader";
@@ -14,7 +14,6 @@ export default function Profile() {
   const {
     loggedUser: { _id },
   } = useContext(authContext);
-
 
   const {
     data: profile = null,
