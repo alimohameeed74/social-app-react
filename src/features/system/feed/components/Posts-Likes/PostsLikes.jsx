@@ -11,7 +11,7 @@ export default function PostsLikes({ id }) {
   });
 
   return (
-    <div className="mb-4 px-4">
+    <div className="mb-4 px-4 h-40 overflow-auto scrollbar-none">
       {isLoading ? (
         <LikeCardLoader />
       ) : (
