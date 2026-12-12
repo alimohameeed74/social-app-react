@@ -1,4 +1,3 @@
-import { Button, Textarea } from "flowbite-react";
 import ReplyCard from "../Reply-Card/ReplyCard";
 import { useContext } from "react";
 import { authContext } from "../../../../../shared/contexts/AuthContext/AuthContext";
@@ -6,7 +5,11 @@ import { authContext } from "../../../../../shared/contexts/AuthContext/AuthCont
 import ReplyCardLoader from "../../../../../shared/skeletons/reply/Reply-Card-Loader/ReplyCardLoader";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { getReplies } from "../../services/Replies.service";
-import { likeUnlikeComment } from "../../services/Comments.service";
+import {
+  deleteComment,
+  likeUnlikeComment,
+} from "../../services/Comments.service";
+import CreateReplyForm from "../Create-Reply-Form/CreateReplyForm";
 
 export default function CommentReplies({
   postId,
@@ -14,7 +17,7 @@ export default function CommentReplies({
   commentCreator: { name, _id },
 }) {
   const {
-    loggedUser: { username, photo, _id: userId },
+    loggedUser: { _id: userId },
   } = useContext(authContext);
 
   const {
@@ -29,6 +32,10 @@ export default function CommentReplies({
 
   const { mutate } = useMutation({
     mutationFn: (replyId) => likeUnlikeComment(postId, replyId),
+    onSuccess: refetch,
+  });
+  const { mutate: onDeleteReplyMutation } = useMutation({
+    mutationFn: (replyId) => deleteComment(postId, replyId),
     onSuccess: refetch,
   });
 
@@ -49,6 +56,7 @@ export default function CommentReplies({
                     key={reply._id}
                     reply={reply}
                     onLikeUnlike={() => mutate(reply._id)}
+                    onDelete={() => onDeleteReplyMutation(reply._id)}
                   />
                 ))
               )}
@@ -58,58 +66,11 @@ export default function CommentReplies({
             </p>
 
             {/* Create Reply Form */}
-            <form className="my-3">
-              <div className="flex items-start gap-2">
-                <img
-                  className="h-9 w-9 rounded-full object-cover"
-                  alt="Profile"
-                  src={photo}
-                />
-
-                <Textarea
-                  id="body"
-                  name="body"
-                  rows={2}
-                  autoComplete="off"
-                  className="resize-none bg-white! text-sm shadow-xs border border-gray-300! placeholder:text-gray-400! placeholder:font-normal! text-black!"
-                  placeholder={`Reply as ${username}`}
-                />
-              </div>
-
-              <div className="">
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
-                  <div className="flex items-center gap-2">
-                    <label
-                      htmlFor="replyPhoto"
-                      className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600"
-                    >
-                      <i className="fa-regular fa-image text-green-500"></i>
-                      <span>Photo/video</span>
-                    </label>
-                    <input type="file" className="hidden" id="replyPhoto" />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    className="text-white  box-border disabled:cursor-not-allowed! disabled:bg-gray-600! border border-transparent hover:bg-brand-strong shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5"
-                  >
-                    <i className="fa-solid fa-paper-plane"></i>
-                  </Button>
-                </div>
-              </div>
-            </form>
-
-            {/* Show Uploaded Img */}
-            <div className="relative  hidden">
-              <button className="bg-white absolute top-2 inset-e-2 p-0.5 text-xs rounded-md hover:bg-red-500 hover:text-white text-black disabled:opacity-50">
-                <i className="fa-solid fa-x cursor-pointer"></i>
-              </button>
-              <img
-                alt="Uploaded Image"
-                className="max-h-60 w-full object-cover rounded-xl"
-                src="blob:https://social-app-zeta-ashy.vercel.app/9cb84c76-d0a8-49e1-bead-440855f52f1a"
-              />
-            </div>
+            <CreateReplyForm
+              postId={postId}
+              commentId={commentId}
+              createNewReply={refetch}
+            />
           </>
         )}
       </div>

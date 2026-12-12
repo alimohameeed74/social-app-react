@@ -10,3 +10,13 @@ export async function getReplies(postId, commentId) {
     },
   });
 }
+export async function createReply(postId, commentId, data) {
+  return await axios.request({
+    method: "POST",
+    url: `${API_URL}/posts/${postId}/comments/${commentId}/replies`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+    data,
+  });
+}

@@ -5,6 +5,7 @@ import { authContext } from "../../../../../shared/contexts/AuthContext/AuthCont
 export default function ReplyCard({
   reply: { content, commentCreator, createdAt, likesCount, image, likes },
   onLikeUnlike,
+  onDelete,
 }) {
   const {
     loggedUser: { _id },
@@ -26,7 +27,7 @@ export default function ReplyCard({
             </p>
             {_id === commentCreator._id ? (
               <div className="relative flex">
-                <button className="cursor-pointer text-xs">
+                <button onClick={onDelete} className="cursor-pointer text-xs">
                   <i className="fa-solid fa-trash hover:text-red-500 text-gray-400"></i>
                 </button>
               </div>

@@ -67,3 +67,14 @@ export async function getUserPosts(id) {
     },
   });
 }
+
+export async function createPost(data) {
+  return axios.request({
+    method: "POST",
+    url: `${API_URL}/posts`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+    data,
+  });
+}
