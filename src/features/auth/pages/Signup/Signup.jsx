@@ -1,14 +1,14 @@
 import { Button, FloatingLabel, Select, Spinner } from "flowbite-react";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import ErrorMsg from "../../../../shared/components/Error-Message/ErrorMsg";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { toasterContext } from "../../../../shared/contexts/ToastContext/ToastContext";
 import { useMutation } from "@tanstack/react-query";
 import { signup } from "../../services/auth.service";
+import { toast } from "react-toastify";
 
 const registerSchema = z
   .object({
@@ -51,7 +51,6 @@ export default function Signup() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showRePassword, setShowRePassword] = useState(false);
-  const { showToast, hideToast } = useContext(toasterContext);
   const {
     register,
     handleSubmit,
@@ -81,16 +80,15 @@ export default function Signup() {
   const { mutate, isPending } = useMutation({
     mutationFn: createAccount,
     onSuccess: (result) => {
-      showToast(true, result.data.message);
+      toast.success(result.data.message);
       navigate("/auth");
     },
     onError: (error) => {
-      showToast(false, error.response.data.message);
+      toast.error(error.response.data.message);
     },
   });
 
   async function createAccount(data) {
-    hideToast();
     return await signup(data);
   }
 

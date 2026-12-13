@@ -49,6 +49,7 @@ export default function NotificationCard({
         <div className="flex flex-wrap items-start justify-between gap-1.5 sm:gap-2">
           <p className="text-sm leading-6 text-slate-800">
             <button
+              onClick={() => navigate(`/system/profile/${actor._id}`)}
               type="button"
               className="font-extrabold hover:text-[#1877f2] hover:underline me-1"
             >

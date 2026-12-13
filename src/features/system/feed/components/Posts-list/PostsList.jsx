@@ -5,6 +5,7 @@ export default function PostsList({
   onDelete,
   onBookmark,
   onLikeUnlike,
+  onShare,
 }) {
   if (posts.length === 0)
     return (
@@ -23,6 +24,7 @@ export default function PostsList({
             onDelete={() => onDelete(post._id)}
             onBookmark={() => onBookmark(post._id)}
             onLikeUnlike={() => onLikeUnlike(post._id)}
+            onShare={onShare}
           />
         ))}
       </div>

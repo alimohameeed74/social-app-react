@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { createComment } from "../../services/Comments.service";
-import { toasterContext } from "../../../../../shared/contexts/ToastContext/ToastContext";
+import { toast } from "react-toastify";
 
 const createCommentSchema = z
   .object({
@@ -20,7 +20,6 @@ const createCommentSchema = z
 
 export default function CreateCommentForm({ postId, createNewComment }) {
   const [selectedImage, setSelectedImage] = useState(null);
-  const { showToast } = useContext(toasterContext);
   const commentPhotoId = useId();
   const {
     handleSubmit,
@@ -47,7 +46,7 @@ export default function CreateCommentForm({ postId, createNewComment }) {
       createNewComment();
     },
     onError: (error) => {
-      showToast(false, error.response.data.message);
+      toast.error(error.response.data.message);
     },
   });
 

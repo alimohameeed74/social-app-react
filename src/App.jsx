@@ -1,24 +1,44 @@
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import "./App.css";
-import MainLayout from "./layouts/Main/MainLayout";
-import Notfound from "./layouts/Notfound/Notfound";
-import Signin from "./features/auth/pages/Signin/Signin";
-import Signup from "./features/auth/pages/Signup/Signup";
-import AuthLayout from "./layouts/Auth/AuthLayout";
-import SystemLayout from "./layouts/System/SystemLayout";
-import Feed from "./features/system/feed/pages/Feed/Feed";
-import Profile from "./features/system/profile/pages/Profile/Profile";
-import Notifications from "./features/system/notification/pages/Notifications/Notifications";
+
 import AuthGuard from "./shared/protected-routes/AuthGuard";
 import GuestGuard from "./shared/protected-routes/GuestGuard";
-import Suggestions from "./features/system/suggestions/pages/Suggestions/Suggestions";
-import PostDetails from "./features/system/feed/pages/Post-Details/PostDetails";
-import ChangePassword from "./features/auth/pages/Change-Password/ChangePassword";
+
+import { lazy, Suspense } from "react";
+import { ToastContainer } from "react-toastify";
+
+const MainLayout = lazy(() => import("./layouts/Main/MainLayout"));
+const SystemLayout = lazy(() => import("./layouts/System/SystemLayout"));
+const Notfound = lazy(() => import("./layouts/Notfound/Notfound"));
+const AuthLayout = lazy(() => import("./layouts/Auth/AuthLayout"));
+const Signup = lazy(() => import("./features/auth/pages/Signup/Signup"));
+const Signin = lazy(() => import("./features/auth/pages/Signin/Signin"));
+const ChangePassword = lazy(
+  () => import("./features/auth/pages/Change-Password/ChangePassword"),
+);
+const Feed = lazy(() => import("./features/system/feed/pages/Feed/Feed"));
+const PostDetails = lazy(
+  () => import("./features/system/feed/pages/Post-Details/PostDetails"),
+);
+const Profile = lazy(
+  () => import("./features/system/profile/pages/Profile/Profile"),
+);
+const Notifications = lazy(
+  () =>
+    import("./features/system/notification/pages/Notifications/Notifications"),
+);
+const Suggestions = lazy(
+  () => import("./features/system/suggestions/pages/Suggestions/Suggestions"),
+);
 
 const routes = createBrowserRouter([
   {
     path: "",
-    element: <MainLayout />,
+    element: (
+      <Suspense>
+        <MainLayout />
+      </Suspense>
+    ),
     children: [
       // Default
       {
@@ -30,9 +50,11 @@ const routes = createBrowserRouter([
       {
         path: "auth",
         element: (
-          <GuestGuard>
-            <AuthLayout />
-          </GuestGuard>
+          <Suspense>
+            <GuestGuard>
+              <AuthLayout />
+            </GuestGuard>
+          </Suspense>
         ),
         children: [
           {
@@ -56,9 +78,11 @@ const routes = createBrowserRouter([
       {
         path: "system",
         element: (
-          <AuthGuard>
-            <SystemLayout />
-          </AuthGuard>
+          <Suspense>
+            <AuthGuard>
+              <SystemLayout />
+            </AuthGuard>
+          </Suspense>
         ),
         children: [
           {
@@ -99,7 +123,11 @@ const routes = createBrowserRouter([
   },
   {
     path: "*",
-    element: <Notfound />,
+    element: (
+      <Suspense>
+        <Notfound />
+      </Suspense>
+    ),
   },
 ]);
 
@@ -107,6 +135,7 @@ function App() {
   return (
     <>
       <RouterProvider router={routes} />
+      <ToastContainer />
     </>
   );
 }

@@ -78,3 +78,14 @@ export async function createPost(data) {
     data,
   });
 }
+
+export async function sharePost(postId, data) {
+  return await axios.request({
+    method: "POST",
+    url: `${API_URL}/posts/${postId}/share`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+    data,
+  });
+}

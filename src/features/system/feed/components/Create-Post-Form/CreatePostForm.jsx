@@ -11,8 +11,8 @@ import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { toasterContext } from "../../../../../shared/contexts/ToastContext/ToastContext";
 import { createPost } from "../../services/Posts.service";
+import { toast } from "react-toastify";
 
 const createPostSchema = z
   .object({
@@ -27,7 +27,6 @@ const createPostSchema = z
 
 export default function CreatePostForm({ createNewPost }) {
   const [selectedImage, setSelectedImage] = useState(null);
-  const { showToast } = useContext(toasterContext);
   const postPhotoId = useId();
 
   const {
@@ -60,7 +59,7 @@ export default function CreatePostForm({ createNewPost }) {
       createNewPost();
     },
     onError: (error) => {
-      showToast(false, error.response?.data?.message || "Something went wrong");
+      toast.error(error.response?.data?.message || "Something went wrong");
     },
   });
 

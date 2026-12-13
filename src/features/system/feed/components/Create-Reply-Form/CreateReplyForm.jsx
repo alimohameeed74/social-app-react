@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { createReply } from "../../services/Replies.service";
-import { toasterContext } from "../../../../../shared/contexts/ToastContext/ToastContext";
+import { toast } from "react-toastify";
 
 const createReplySchema = z
   .object({
@@ -20,7 +20,6 @@ const createReplySchema = z
 
 export default function CreateReplyForm({ postId, commentId, createNewReply }) {
   const [selectedImage, setSelectedImage] = useState(null);
-  const { showToast } = useContext(toasterContext);
   const replyPhotoId = useId();
 
   const {
@@ -49,7 +48,7 @@ export default function CreateReplyForm({ postId, commentId, createNewReply }) {
       createNewReply();
     },
     onError: (error) => {
-      showToast(false, error.response.data.message);
+      toast.error(error.response.data.message);
     },
   });
 

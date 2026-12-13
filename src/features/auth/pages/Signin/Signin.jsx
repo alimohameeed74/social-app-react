@@ -5,11 +5,11 @@ import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import ErrorMsg from "../../../../shared/components/Error-Message/ErrorMsg";
-import { toasterContext } from "../../../../shared/contexts/ToastContext/ToastContext";
 
 import { authContext } from "../../../../shared/contexts/AuthContext/AuthContext";
 import { useMutation } from "@tanstack/react-query";
 import { signin } from "../../services/auth.service";
+import { toast } from "react-toastify";
 
 const loginSchema = z.object({
   email: z.email("Please enter a valid email.").nonempty("Email is Required."),
@@ -25,7 +25,6 @@ const loginSchema = z.object({
 export default function Signin() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const { showToast, hideToast } = useContext(toasterContext);
   const { setUserInfo } = useContext(authContext);
 
   const {
@@ -45,13 +44,13 @@ export default function Signin() {
   const { mutate, isPending } = useMutation({
     mutationFn: submit,
     onSuccess: (result) => {
-      showToast(true, result.data.message);
+      toast.success(result.data.message);
       localStorage.setItem("token_", result.data.data.token);
       setUserInfo(result.data.data.user);
       navigate("/system");
     },
     onError: (error) => {
-      showToast(false, error.response.data.message);
+      toast.error(error.response.data.message);
     },
   });
 
@@ -60,7 +59,6 @@ export default function Signin() {
   }
 
   async function submit(data) {
-    hideToast();
     return await signin(data);
   }
 

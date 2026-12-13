@@ -4,6 +4,7 @@ import { authContext } from "../../../../../shared/contexts/AuthContext/AuthCont
 import LikesModal from "../../../../../shared/components/Likes-Modal/LikesModal";
 import PostComments from "../Post-Comments/PostComments";
 import { Link, useNavigate } from "react-router";
+import SharePostModal from "../../../../../shared/components/Share-Post-Modal/SharePostModal";
 
 export default function PostCard({
   post: {
@@ -25,10 +26,12 @@ export default function PostCard({
   onDelete,
   onBookmark,
   onLikeUnlike,
+  onShare,
 }) {
   const { loggedUser } = useContext(authContext);
   const [openLikesModal, setOpenLikesModel] = useState(false);
   const [showPostComments, setShowPostComments] = useState(false);
+  const [openSharePostModal, setOpenSharePostModal] = useState(false);
   const navigate = useNavigate();
 
   function openModal() {
@@ -42,8 +45,21 @@ export default function PostCard({
     setShowPostComments(!showPostComments);
   }
 
+  function openShareModal() {
+    setOpenSharePostModal(true);
+  }
+
+  function closeShareModal() {
+    setOpenSharePostModal(false);
+  }
+
   function goToDetails(id) {
     navigate(`/system/posts/${id}`);
+  }
+
+  function sharePost_() {
+    closeShareModal();
+    onShare();
   }
   return (
     <>
@@ -272,7 +288,10 @@ export default function PostCard({
             <span>Comment</span>
           </button>
 
-          <button className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md p-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2 sm:text-sm">
+          <button
+            onClick={openShareModal}
+            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-md p-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2 sm:text-sm"
+          >
             <i className="fa-solid fa-share"></i>
             <span>Share</span>
           </button>
@@ -320,6 +339,16 @@ export default function PostCard({
       </article>
 
       {openLikesModal ? <LikesModal id={_id} close={closeModal} /> : <></>}
+
+      {openSharePostModal ? (
+        <SharePostModal
+          post={{ _id, body, user }}
+          onCloseModal={closeShareModal}
+          onSharePost={sharePost_}
+        />
+      ) : (
+        <></>
+      )}
     </>
   );
 }
