@@ -89,3 +89,14 @@ export async function sharePost(postId, data) {
     data,
   });
 }
+
+export async function editPost(id, data) {
+  return axios.request({
+    method: "PUT",
+    url: `${API_URL}/posts/${id}`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+    data,
+  });
+}

@@ -60,6 +60,7 @@ export default function PostComments({ postId }) {
                 key={comment._id}
                 onDelete={() => mutate(comment._id)}
                 onLikeUnlike={() => likeUnlikeCommentMutation(comment._id)}
+                onUpdate={refetch}
               />
             ))
           )}

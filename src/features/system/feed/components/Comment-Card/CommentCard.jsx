@@ -3,10 +3,12 @@ import { authContext } from "../../../../../shared/contexts/AuthContext/AuthCont
 import { getTimeAgo } from "../../../../../shared/utils/date";
 import CommentReplies from "../Comment-Replies/CommentReplies";
 import { Link } from "react-router";
+import EditPostComment from "../../../../../shared/components/Edit-Post-Comment/EditPostComment";
 
 export default function CommentCard({
   onDelete,
   onLikeUnlike,
+  onUpdate,
   comment: {
     _id: commentId,
     content,
@@ -22,9 +24,17 @@ export default function CommentCard({
     loggedUser: { _id },
   } = useContext(authContext);
   const [showReplies, setShowReplies] = useState(false);
+  const [openEditCommentModal, setOpenEditCommentModal] = useState(false);
 
   function toggleCommentReplies() {
     setShowReplies(!showReplies);
+  }
+
+  function openEditComment() {
+    setOpenEditCommentModal(true);
+  }
+  function closeEditComment() {
+    setOpenEditCommentModal(false);
   }
   return (
     <>
@@ -59,7 +69,10 @@ export default function CommentCard({
                     >
                       <i className="fa-solid fa-trash hover:text-red-500 text-gray-400"></i>
                     </button>
-                    <button className="cursor-pointer text-xs ">
+                    <button
+                      onClick={openEditComment}
+                      className="cursor-pointer text-xs "
+                    >
                       <i className="fa-solid fa-edit text-gray-400 hover:text-green-500"></i>
                     </button>
                   </>
@@ -112,6 +125,22 @@ export default function CommentCard({
           postId={post}
           commentId={commentId}
           commentCreator={commentCreator}
+        />
+      ) : (
+        <></>
+      )}
+
+      {openEditCommentModal ? (
+        <EditPostComment
+          itemId={{ post, commentId }}
+          type={"comment"}
+          onClose={closeEditComment}
+          initialData={{ content }}
+          initialImage={image}
+          onUpdate={() => {
+            closeEditComment();
+            onUpdate();
+          }}
         />
       ) : (
         <></>

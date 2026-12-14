@@ -42,10 +42,11 @@ export default function CreateReplyForm({ postId, commentId, createNewReply }) {
 
   const { mutate, isPending } = useMutation({
     mutationFn: createReply_,
-    onSuccess: () => {
+    onSuccess: (result) => {
       removeImage();
       reset();
       createNewReply();
+      toast.success(result.data.message);
     },
     onError: (error) => {
       toast.error(error.response.data.message);
@@ -92,7 +93,7 @@ export default function CreateReplyForm({ postId, commentId, createNewReply }) {
       formData.append("image", data.image[0]);
     }
 
-    await createReply(postId, commentId, formData);
+    return await createReply(postId, commentId, formData);
   }
 
   return (

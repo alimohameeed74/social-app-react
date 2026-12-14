@@ -5,6 +5,7 @@ import LikesModal from "../../../../../shared/components/Likes-Modal/LikesModal"
 import PostComments from "../Post-Comments/PostComments";
 import { Link, useNavigate } from "react-router";
 import SharePostModal from "../../../../../shared/components/Share-Post-Modal/SharePostModal";
+import EditPostComment from "../../../../../shared/components/Edit-Post-Comment/EditPostComment";
 
 export default function PostCard({
   post: {
@@ -27,11 +28,13 @@ export default function PostCard({
   onBookmark,
   onLikeUnlike,
   onShare,
+  onUpdate,
 }) {
   const { loggedUser } = useContext(authContext);
   const [openLikesModal, setOpenLikesModel] = useState(false);
   const [showPostComments, setShowPostComments] = useState(false);
   const [openSharePostModal, setOpenSharePostModal] = useState(false);
+  const [openEditPostModal, setOpenEditPostModal] = useState(false);
   const navigate = useNavigate();
 
   function openModal() {
@@ -60,6 +63,13 @@ export default function PostCard({
   function sharePost_() {
     closeShareModal();
     onShare();
+  }
+
+  function openEditPost() {
+    setOpenEditPostModal(true);
+  }
+  function closeEditPost() {
+    setOpenEditPostModal(false);
   }
   return (
     <>
@@ -137,7 +147,10 @@ export default function PostCard({
                     <i className="fa-solid fa-trash"></i>
                   </button>
 
-                  <button className="rounded-md px-2 py-1 text-xs font-bold text-gray-400 transition hover:text-green-500">
+                  <button
+                    onClick={openEditPost}
+                    className="rounded-md px-2 py-1 text-xs font-bold text-gray-400 transition hover:text-green-500"
+                  >
                     <i className="fa-solid fa-edit"></i>
                   </button>
                 </>
@@ -345,6 +358,22 @@ export default function PostCard({
           post={{ _id, body, user }}
           onCloseModal={closeShareModal}
           onSharePost={sharePost_}
+        />
+      ) : (
+        <></>
+      )}
+
+      {openEditPostModal ? (
+        <EditPostComment
+          itemId={_id}
+          type={"post"}
+          onClose={closeEditPost}
+          initialData={{ body, privacy }}
+          initialImage={image}
+          onUpdate={() => {
+            closeEditPost();
+            onUpdate();
+          }}
         />
       ) : (
         <></>

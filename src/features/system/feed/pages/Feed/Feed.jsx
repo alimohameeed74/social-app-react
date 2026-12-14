@@ -67,6 +67,7 @@ export default function Feed() {
             onBookmark={bookmarkPostMutation}
             onLikeUnlike={likeUnlikePostMutation}
             onShare={refetch}
+            onUpdate={refetch}
           />
         )}
       </div>

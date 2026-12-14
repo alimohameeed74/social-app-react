@@ -38,3 +38,14 @@ export async function likeUnlikeComment(postId, commentId) {
     },
   });
 }
+
+export async function editComment(postId, commentId, data) {
+  return axios.request({
+    method: "PUT",
+    url: `${API_URL}/posts/${postId}/comments/${commentId}`,
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token_")}`,
+    },
+    data,
+  });
+}

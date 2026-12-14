@@ -88,6 +88,7 @@ export default function PostDetails() {
                 onBookmark={bookmarkPostMutation}
                 onDelete={deletePostMutation}
                 onLikeUnlike={likeUnlikePostMutation}
+                onUpdate={refetch}
               />
             ) : (
               <AlertMess mess={"Post not found"} status={"warning"} />

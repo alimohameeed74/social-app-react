@@ -53,10 +53,12 @@ export default function CreatePostForm({ createNewPost }) {
 
   const { mutate, isPending } = useMutation({
     mutationFn: createPost_,
-    onSuccess: () => {
+    onSuccess: (result) => {
       removeImage();
       reset();
       createNewPost();
+
+      toast.success(result.data.message);
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || "Something went wrong");
@@ -105,7 +107,7 @@ export default function CreatePostForm({ createNewPost }) {
       formData.append("image", data.image[0]);
     }
 
-    await createPost(formData);
+    return await createPost(formData);
   }
 
   return (

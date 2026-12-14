@@ -40,10 +40,11 @@ export default function CreateCommentForm({ postId, createNewComment }) {
 
   const { mutate, isPending } = useMutation({
     mutationFn: createComment_,
-    onSuccess: () => {
+    onSuccess: (result) => {
       removeImage();
       reset();
       createNewComment();
+      toast.success(result.data.message);
     },
     onError: (error) => {
       toast.error(error.response.data.message);
@@ -90,7 +91,7 @@ export default function CreateCommentForm({ postId, createNewComment }) {
       formData.append("image", data.image[0]);
     }
 
-    await createComment(postId, formData);
+    return await createComment(postId, formData);
   }
 
   return (
