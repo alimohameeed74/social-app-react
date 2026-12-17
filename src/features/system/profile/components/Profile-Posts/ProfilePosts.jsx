@@ -55,6 +55,7 @@ export default function ProfilePosts({ id }) {
           onDelete={deletePostMutation}
           onBookmark={bookmarkPostMutation}
           onLikeUnlike={likeUnlikePostMutation}
+          onUpdate={refetch}
         />
       )}
     </>
